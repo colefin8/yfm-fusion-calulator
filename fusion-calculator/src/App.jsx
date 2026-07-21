@@ -58,6 +58,10 @@ function App() {
     setHand((prev) => prev.filter((c) => c.number !== number))
   }
 
+  function clearHand() {
+    setHand([])
+  }
+
   function focusWindow(id) {
     setActiveWindow(id)
     windowRefs[id].current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -91,6 +95,11 @@ function App() {
             Your Hand ({hand.length}/{MAX_HAND_SIZE})
           </WindowTitle>
           <div className="win95-body">
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: hand.length === 0 ? 0 : 8 }}>
+              <button type="button" className="btn-95" disabled={hand.length === 0} onClick={clearHand}>
+                Clear All
+              </button>
+            </div>
             {hand.length === 0 ? (
               <p style={{ textAlign: 'center', fontStyle: 'italic', color: '#555', margin: '18px 0' }}>
                 ~ no cards selected yet ~
