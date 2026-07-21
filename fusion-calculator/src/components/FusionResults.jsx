@@ -46,13 +46,29 @@ function Derivation({ node }) {
   )
 }
 
+function HowTo() {
+  return (
+    <fieldset className="groupbox-95" style={{ margin: '4px 0' }}>
+      <legend>How To Use This Thing</legend>
+      <ol style={{ margin: '4px 2px 2px', paddingLeft: 18, fontSize: 11, lineHeight: 1.6 }}>
+        <li>
+          Type a card name into <b>Card_Search.exe</b> above and pick it from the list to add it to{' '}
+          <b>Your Hand</b> (up to 5 cards.)
+        </li>
+        <li>Once you've got 2 or more cards, this window fills in with every fusion they can produce.</li>
+        <li>
+          Fusions can chain: if two of your cards fuse into a new monster, that result can <b>then</b> fuse
+          with a third card, and so on. The numbered list under each result (1, 2, 3&hellip;) shows the order
+          you'd pick them in-game. Select 1 + 2 first to fuse, then select 3 to fuse with that result, and so on.
+        </li>
+      </ol>
+    </fieldset>
+  )
+}
+
 export default function FusionResults({ results, selectedCount }) {
   if (selectedCount < 2) {
-    return (
-      <p style={{ textAlign: 'center', fontStyle: 'italic', color: '#555', margin: '18px 0' }}>
-        ~ add at least 2 cards to see possible fusions ~
-      </p>
-    )
+    return <HowTo />
   }
 
   if (results.length === 0) {

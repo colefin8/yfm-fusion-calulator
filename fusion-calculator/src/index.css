@@ -344,3 +344,22 @@ a:hover {
   height: 24px;
   flex-shrink: 0;
 }
+
+.taskbar-credit {
+  font-size: 10px;
+  color: #000 !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.taskbar-credit:hover {
+  text-decoration: underline;
+}
+
+.taskbar-tray-sep {
+  width: 0;
+  height: 16px;
+  border-left: 1px solid var(--win-face-dark);
+  border-right: 1px solid var(--win-highlight);
+  flex-shrink: 0;
+}

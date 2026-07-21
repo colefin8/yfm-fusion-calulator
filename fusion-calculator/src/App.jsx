@@ -130,7 +130,13 @@ function App() {
             {w.iconSrc ? <img src={w.iconSrc} alt="" className="taskbar-task-icon" /> : w.icon} {w.label}
           </div>
         ))}
-        <div className="taskbar-tray">{clock}</div>
+        <div className="taskbar-tray">
+          <a href="https://yugipedia.com" target="_blank" rel="noreferrer" className="taskbar-credit">
+            Data: Yugipedia
+          </a>
+          <span className="taskbar-tray-sep" />
+          {clock}
+        </div>
       </div>
     </div>
   )
