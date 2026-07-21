@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fusion-calculator",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "fusion-calculator", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}

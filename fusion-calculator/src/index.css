@@ -1,0 +1,346 @@
+/* ===========================================================
+   Forbidden Memories Fusion Calculator
+   styled like a Windows 98 desktop, circa 2001. No frameworks,
+   just beveled borders, groove groupboxes, and vibes.
+   =========================================================== */
+
+:root {
+  --win-face: #c0c0c0;
+  --win-face-dark: #808080;
+  --win-highlight: #ffffff;
+  --win-shadow: #404040;
+  --win-title-start: #000080;
+  --win-title-end: #1084d0;
+
+  --desktop-teal: #008080;
+  --panel-bg: #f4f0e4;
+  --panel-text: #1a1a1a;
+  --gold-dark: #7a5b00;
+  --link-blue: #0000ee;
+  --link-visited: #8b2fc9;
+  --link-hot: #ff0000;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: var(--panel-text);
+  background-color: var(--desktop-teal);
+  padding-bottom: 42px; /* leave room for the fixed taskbar */
+}
+
+a {
+  color: var(--link-blue);
+}
+a:visited {
+  color: var(--link-visited);
+}
+a:hover {
+  color: var(--link-hot);
+}
+
+/* ---------- header: plain desktop-icon-label text, no window chrome ---------- */
+
+.site-banner {
+  max-width: 960px;
+  margin: 20px auto 16px;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.site-title {
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000, 0 0 6px #000a;
+}
+
+.site-subtitle {
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  margin: 4px 0 0;
+}
+
+/* ---------- Windows 98 "window" chrome, used for every panel ---------- */
+
+.win95 {
+  background: var(--win-face);
+  border: 2px outset var(--win-highlight);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.win95-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, var(--win-title-start), var(--win-title-end));
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 3px 4px 3px 6px;
+  font-family: Tahoma, Verdana, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+.win95-title.inactive {
+  background: linear-gradient(90deg, #7b7b7b, #a8a8a8);
+}
+
+.win95-title-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  vertical-align: -3px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.win95-title-controls {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+.win95-title-controls span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 13px;
+  text-align: center;
+  background: var(--win-face);
+  border: 1px outset var(--win-highlight);
+  color: #000;
+  font-size: 10px;
+  font-weight: bold;
+  font-family: Marlett, Verdana, sans-serif;
+}
+
+.win95-title-controls .btn-minimize {
+  /* the underscore glyph sits low; nudge it up a couple pixels */
+  padding-bottom: 4px;
+}
+
+.win95-title-controls .btn-maximize {
+  font-size: 14px;
+  padding-bottom: 3px;
+}
+
+.win95-body {
+  padding: 8px;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--win-face-dark);
+}
+
+/* ---------- groupbox (fieldset), classic Win98 property-page style ---------- */
+
+.groupbox-95 {
+  border: 2px groove var(--win-face);
+  margin: 6px 0 0;
+  padding: 4px 8px 8px;
+}
+
+.groupbox-95 legend {
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+/* ---------- buttons & inputs, chunky beveled Win98 style ---------- */
+
+.btn-95 {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 12px;
+  background: var(--win-face);
+  border: 2px outset var(--win-highlight);
+  padding: 5px 14px;
+  cursor: pointer;
+  color: #000;
+}
+
+.btn-95:active {
+  border-style: inset;
+  padding: 6px 13px 4px 15px;
+}
+
+.btn-95:disabled {
+  color: #808080;
+  cursor: default;
+}
+
+.field-95 {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 13px;
+  padding: 4px 6px;
+  border: 2px inset var(--win-face-dark);
+  background: #fff;
+  color: #000;
+}
+
+.field-95:disabled {
+  background: var(--win-face);
+  color: #808080;
+}
+
+/* ---------- classic listbox dropdown ---------- */
+
+.listbox-95 {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  background: #fff;
+  border: 2px inset var(--win-face-dark);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.listbox-95-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #000;
+}
+
+.listbox-95-item.active {
+  background: var(--win-title-start);
+  color: #fff;
+}
+
+.listbox-95-empty {
+  padding: 6px 8px;
+  font-size: 12px;
+  font-style: italic;
+  color: #666;
+}
+
+/* ---------- taskbar, fixed to the bottom of the "desktop" ---------- */
+
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-highlight);
+  box-shadow: 0 -1px 0 var(--win-shadow);
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  gap: 6px;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 11px;
+  z-index: 50;
+}
+
+.taskbar-start {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: bold;
+  padding: 4px 10px 4px 5px;
+  border: 2px outset var(--win-highlight);
+  background: var(--win-face);
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.taskbar-start:active {
+  border-style: inset;
+}
+
+.taskbar-start-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background:
+    linear-gradient(
+      135deg,
+      #ff2b2b 0 25%,
+      #3fc93f 25% 50%,
+      #2b6dff 50% 75%,
+      #ffd400 75% 100%
+    );
+  border: 1px solid #0004;
+}
+
+.taskbar-sep {
+  width: 0;
+  height: 24px;
+  border-left: 1px solid var(--win-face-dark);
+  border-right: 1px solid var(--win-highlight);
+  flex-shrink: 0;
+}
+
+.taskbar-task {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 2px outset var(--win-highlight);
+  background: var(--win-face);
+  font-size: 11px;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  color: #000;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+.taskbar-task-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.taskbar-task.active {
+  border-style: inset;
+  background-color: var(--win-face);
+  background-image:
+    linear-gradient(45deg, #808080 25%, transparent 25%, transparent 75%, #808080 75%),
+    linear-gradient(45deg, #808080 25%, transparent 25%, transparent 75%, #808080 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 1px 1px;
+  font-weight: bold;
+}
+
+.taskbar-tray {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px inset var(--win-face-dark);
+  padding: 3px 10px;
+  background: var(--win-face);
+  height: 24px;
+  flex-shrink: 0;
+}

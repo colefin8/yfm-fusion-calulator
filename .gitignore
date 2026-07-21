@@ -1,0 +1,11 @@
+# Python data-fetch scripts
+.fmr_api_cache/
+__pycache__/
+*.pyc
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Local Claude Code permission overrides (personal, not shared config)
+.claude/settings.local.json
