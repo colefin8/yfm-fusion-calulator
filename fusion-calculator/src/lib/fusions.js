@@ -8,7 +8,7 @@ function isMaterialMatch(materialList, cardNumber) {
 }
 
 /** Every fusion that `numberA` + `numberB` can produce. */
-function findFusionsForPair(numberA, numberB) {
+export function findFusionsForPair(numberA, numberB) {
   const matches = []
   for (const fusion of fusions) {
     for (const group of fusion.material_groups) {
@@ -103,6 +103,38 @@ export function isLinearDerivation(node) {
   return isLinearDerivation(aIsFusion ? node.a : node.b)
 }
 
+/** Every leaf card in a derivation, regardless of order — used when a derivation
+ *  is consumed (e.g. removing the used cards from hand). */
+export function collectLeafCards(node, out = []) {
+  if (node.type === 'card') {
+    out.push(node.card)
+    return out
+  }
+  collectLeafCards(node.a, out)
+  collectLeafCards(node.b, out)
+  return out
+}
+
+/**
+ * Board monsters can't fuse with each other, and a board monster can only
+ * ever be part of the *first* fusion performed in a chain — you can't fuse
+ * two hand cards together and then bring a board monster in partway through.
+ */
+export function boardLeafIsValid(node) {
+  const boardLeaves = collectLeafCards(node).filter((c) => c.__source === 'board')
+  if (boardLeaves.length === 0) return true
+  if (boardLeaves.length > 1) return false
+  if (!isLinearDerivation(node)) return false
+
+  // Walk down the accumulator spine to the base (first-performed) fusion —
+  // the board monster must be one of that pair's two direct materials.
+  let base = node
+  while (base.a.type === 'fusion' || base.b.type === 'fusion') {
+    base = base.a.type === 'fusion' ? base.a : base.b
+  }
+  return base.a.card.__source === 'board' || base.b.card.__source === 'board'
+}
+
 /** Leaf cards of a linear derivation, in the order they'd be selected in-game. */
 export function linearLeaves(node, out = []) {
   if (node.type === 'card') {
@@ -115,6 +147,11 @@ export function linearLeaves(node, out = []) {
     linearLeaves(node.a, out)
     linearLeaves(node.b, out)
   } else if (bIsFusion) {
+    linearLeaves(node.b, out)
+    linearLeaves(node.a, out)
+  } else if (node.b.card.__source === 'board' && node.a.card.__source !== 'board') {
+    // Base pair: a board monster is already on the field, so it's listed
+    // (and selected) first even though it happened to land as `b` here.
     linearLeaves(node.b, out)
     linearLeaves(node.a, out)
   } else {

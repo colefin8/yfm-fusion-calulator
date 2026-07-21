@@ -7,11 +7,11 @@ const SPELL_TRAP_COLOR = {
   Equip: '#8b6b1a',
 }
 
-export default function CardTile({ card, onRemove }) {
+export default function CardTile({ card, onRemove, onClick }) {
   const monster = isMonster(card)
 
   return (
-    <div className="win95" style={{ fontSize: 11 }}>
+    <div className="win95" style={{ fontSize: 11, cursor: onClick ? 'pointer' : undefined }} onClick={onClick}>
       <div className="win95-title" style={{ padding: '2px 4px 2px 6px' }}>
         <span style={{ display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
           <img src="/icons/shell32_2.ico" alt="" className="win95-title-icon" />
@@ -25,7 +25,10 @@ export default function CardTile({ card, onRemove }) {
               role="button"
               tabIndex={0}
               aria-label={`Remove ${card.name}`}
-              onClick={onRemove}
+              onClick={(e) => {
+                e.stopPropagation()
+                onRemove(e)
+              }}
               style={{ cursor: 'pointer' }}
             >
               &#10005;

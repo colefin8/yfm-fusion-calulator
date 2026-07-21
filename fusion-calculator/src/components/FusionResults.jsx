@@ -61,12 +61,13 @@ function HowTo() {
           with a third card, and so on. The numbered list under each result (1, 2, 3&hellip;) shows the order
           you'd pick them in-game. Select 1 + 2 first to fuse, then select 3 to fuse with that result, and so on.
         </li>
+        <li>Click a fusion here to send it to the Board — the cards it's made from get removed from your hand.</li>
       </ol>
     </fieldset>
   )
 }
 
-export default function FusionResults({ results, selectedCount }) {
+export default function FusionResults({ results, selectedCount, onResultClick }) {
   if (selectedCount < 2) {
     return <HowTo />
   }
@@ -83,12 +84,13 @@ export default function FusionResults({ results, selectedCount }) {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 12 }}>
       {results.map(({ resultCard, derivations }) => {
         const isFullCard = 'type' in resultCard || 'card_type' in resultCard
+        const handleClick = onResultClick ? () => onResultClick({ resultCard, derivations }) : undefined
         return (
           <div key={resultCard.number}>
             {isFullCard ? (
-              <CardTile card={resultCard} />
+              <CardTile card={resultCard} onClick={handleClick} />
             ) : (
-              <div className="win95">
+              <div className="win95" style={{ cursor: handleClick ? 'pointer' : undefined }} onClick={handleClick}>
                 <div className="win95-title">
                   <img src="/icons/shell32_2.ico" alt="" className="win95-title-icon" />
                   <span>{resultCard.name}</span>

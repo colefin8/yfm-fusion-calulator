@@ -239,6 +239,76 @@ a:hover {
   color: #666;
 }
 
+/* ---------- Board: a Windows 98 Solitaire-style green felt table ---------- */
+
+.solitaire-table {
+  background: #078507;
+  border: 2px inset var(--win-face-dark);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.solitaire-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.solitaire-card {
+  position: relative;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+  padding: 4px 5px;
+  min-height: 84px;
+  font-size: 10px;
+}
+
+.solitaire-card-name {
+  font-weight: bold;
+  font-size: 10.5px;
+  margin-bottom: 3px;
+  padding-right: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.solitaire-card-line {
+  line-height: 1.4;
+}
+
+.solitaire-card-remove {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #900;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.solitaire-card-remove:hover {
+  color: #f00;
+}
+
+.solitaire-empty {
+  min-height: 84px;
+  border-radius: 6px;
+  border: 1px solid #033;
+  background-color: #046b04;
+  background-image:
+    linear-gradient(45deg, #059105 25%, transparent 25%, transparent 75%, #059105 75%),
+    linear-gradient(45deg, #059105 25%, transparent 25%, transparent 75%, #059105 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
 /* ---------- taskbar, fixed to the bottom of the "desktop" ---------- */
 
 .taskbar {
