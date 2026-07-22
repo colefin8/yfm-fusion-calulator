@@ -109,7 +109,7 @@ function App() {
       return
     }
     removeCard(card.number)
-    setBoardMonsters((prev) => prev.map((slot, i) => (i === idx ? { card, isFusion: false } : slot)))
+    setBoardMonsters((prev) => prev.map((slot, i) => (i === idx ? { card } : slot)))
   }
 
   function handleHandSpellClick(card) {
@@ -144,12 +144,6 @@ function App() {
   function applyFusionDerivation(resultCard, node) {
     const leaves = collectLeafCards(node)
     const boardLeaf = leaves.find((c) => c.__source === 'board')
-    const existingFusionIdx = boardMonsters.findIndex((slot) => slot?.isFusion)
-
-    if (existingFusionIdx !== -1 && (!boardLeaf || boardLeaf.__slotIndex !== existingFusionIdx)) {
-      showNotice('Only one monster on the board can be a fusion at a time. Remove it first.')
-      return
-    }
 
     const targetIdx = boardLeaf ? boardLeaf.__slotIndex : leftmostFreeIndex(boardMonsters)
     if (targetIdx === -1) {
@@ -159,7 +153,7 @@ function App() {
 
     const handLeafNumbers = new Set(leaves.filter((c) => c.__source === 'hand').map((c) => c.number))
     setHand((prev) => prev.filter((c) => !handLeafNumbers.has(c.number)))
-    setBoardMonsters((prev) => prev.map((s, i) => (i === targetIdx ? { card: resultCard, isFusion: true } : s)))
+    setBoardMonsters((prev) => prev.map((s, i) => (i === targetIdx ? { card: resultCard } : s)))
   }
 
   function handleFusionResultClick({ resultCard, derivations }) {
